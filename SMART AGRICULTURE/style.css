@@ -1,0 +1,307 @@
+/* ================= General Layout ================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+body {
+  display: flex;
+  background: #f0f4f8;
+  color: #2c7a7b;
+  transition: 0.3s;
+  min-height: 100vh;
+}
+
+/* ================= Sidebar ================= */
+#sidebar {
+  width: 220px;
+  background: linear-gradient(180deg, #2c7a7b, #319795);
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  user-select: none;
+}
+#sidebar h2 {
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin-bottom: 0.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+#sidebar p {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+  color: #a2cabe;
+}
+#sidebar ul {
+  list-style: none;
+}
+#sidebar ul li {
+  padding: 1rem 0.5rem;
+  margin-bottom: 0.7rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  transition: background-color 0.3s ease;
+}
+#sidebar ul li:hover,
+#sidebar ul li.active {
+  background: #36a399;
+}
+
+/* ================= Main Content ================= */
+#mainContent {
+  margin-left: 220px;
+  flex-grow: 1;
+  padding: 2rem 3rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  user-select: none;
+}
+
+/* ================= Header ================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h3 {
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.top-right .user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: #2c7a7b;
+}
+.top-right .user-info i {
+  font-size: 2rem;
+  color: #2c7a7b;
+}
+
+/* ================= Dashboard Cards ================= */
+.dashboard-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.card {
+  background: #fff;
+  border-radius: 15px;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+  padding: 1.7rem 2rem;
+  color: #2c7a7b;
+  font-weight: 700;
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+  transform: translateY(-5px);
+}
+
+/* ================= Metric numbers and trend label ================= */
+.metric-num {
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+.metric-trend {
+  font-weight: 400;
+  color: #778397;
+  font-size: 0.9rem;
+}
+
+/* ================= Weather Card ================= */
+.weather-conditions {
+  display: flex;
+  gap: 1rem;
+  font-weight: 400;
+  font-size: 1rem;
+  margin-top: 0.3rem;
+}
+.weather-conditions i {
+  font-size: 1.5rem;
+  color: #2c7a7b;
+}
+
+/* ================= Irrigation Control ================= */
+.irrigation-panel {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.irrigation-panel input[type="number"] {
+  width: 70px;
+  padding: 0.4rem 0.6rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1.5px solid #319795;
+  outline: none;
+}
+.irrigation-panel button {
+  user-select: none;
+  background: #319795;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+.irrigation-panel button:hover:not(:disabled) {
+  background-color: #27716b;
+}
+.irrigation-panel button:disabled {
+  background-color: #a0c7c6;
+  cursor: default;
+}
+
+/* ================= Sensor Trends Chart Card ================= */
+.full-chart-card {
+  flex-basis: 100%;
+  background: #fff;
+  border-radius: 15px;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+  padding: 1.5rem 2rem;
+  color: #2c7a7b;
+  font-weight: 700;
+}
+
+/* ================= Chart Legend ================= */
+.chart-legend {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.legend-color {
+  width: 18px;
+  height: 8px;
+  border-radius: 4px;
+}
+.legend-temp { background: #e63946; }
+.legend-hum { background: #457b9d; }
+.legend-moisture { background: #2a9d8f; }
+
+/* ================= Mode Toggle Button ================= */
+#modeToggleBtn {
+  border: 2px solid #319795;
+  background: white;
+  color: #319795;
+  padding: 0.35rem 0.85rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+#modeToggleBtn:hover {
+  background: #27716b;
+  border-color: #27716b;
+  color: white;
+}
+
+/* ================= Modal Popup ================= */
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+.modal.hidden { opacity: 0; pointer-events: none; }
+.modal-content {
+  background: #fff;
+  border-radius: 18px;
+  padding: 32px 32px 24px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  color: #319795;
+  font-weight: 600;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+}
+.modal-buttons { margin-top: 28px; display:flex; justify-content:center; gap:22px; }
+.modal-buttons .btn { border:2px solid #319795; background:white; color:#319795; font-weight:700; padding:0.7rem 1.5rem; border-radius:12px; cursor:pointer; transition:0.3s; }
+.modal-buttons .btn:hover { background-color:#319795; color:white; }
+.modal-buttons .btn-primary { background:#319795; color:white; }
+.modal-buttons .btn-primary:hover { background-color:#27716b; }
+
+/* ================= Blur effect for content when modal active ================= */
+.blurred { filter: blur(3px); pointer-events:none; }
+
+/* ================= Notification Panel ================= */
+.notification-panel {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 300px;
+  background: #fff;
+  border: 2px solid #e2e8f0;
+  border-left: 5px solid #e63946;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  z-index: 2000;
+  user-select: none;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.notification-panel.hidden { transform: translateX(120%); opacity: 0; }
+.notification-header {
+  background: #e63946;
+  color: #fff;
+  font-weight: 700;
+  padding: 0.7rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#notificationList { list-style:none; max-height:200px; overflow-y:auto; padding:0.5rem 1rem; }
+#notificationList li { padding:0.4rem 0; border-bottom:1px solid #f0f0f0; font-size:0.95rem; font-weight:600; color:#2c7a7b; display:flex; align-items:center; gap:0.5rem; }
+#notificationList li.blink { animation: blinkAlert 1s infinite; color:#e63946; font-weight:700; }
+@keyframes blinkAlert { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+/* ================= Responsive ================= */
+@media(max-width:950px){
+  #mainContent { margin-left:0; width:100%; padding:1rem; }
+  #sidebar { position:relative; width:100%; flex-direction:row; padding:1rem 1rem; justify-content:space-around; }
+  #sidebar h2,#sidebar p{ display:none; }
+  #sidebar ul { display:flex; gap:1rem; width:100%; }
+  #sidebar ul li { flex-grow:1; text-align:center; padding:0.6rem 0; }
+  .dashboard-row { flex-direction:column; }
+}
