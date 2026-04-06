@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Sikkim Smart Irrigation Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<!-- Toastify CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Toastify JS -->
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Mode Selection Modal -->
+<div id="modeModal" class="modal">
+  <div class="modal-content">
+    <h2>Select Mode</h2>
+    <p>Choose the dashboard mode:</p>
+    <div class="modal-buttons">
+      <button id="demoModeBtn" class="btn">Demo Mode</button>
+      <button id="realModeBtn" class="btn btn-primary">Real-Time Mode</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sidebar -->
+<aside id="sidebar">
+  <h2><i class="fas fa-seedling"></i> Sikkim SmartAg</h2>
+  <p>Hilly Region Cultivation</p>
+  <ul>
+    <li class="active"><i class="fas fa-home"></i> Dashboard</li>
+    <li><i class="fas fa-microchip"></i> Sensors</li>
+    <li><i class="fas fa-cloud-sun"></i> Weather</li>
+    <li><i class="fas fa-droplet"></i> Irrigation</li>
+    <li><i class="fas fa-file-alt"></i> Reports</li>
+    <li><i class="fas fa-cog"></i> Settings</li>
+  </ul>
+</aside>
+
+<main id="mainContent" class="blurred">
+  <header>
+    <h3>Dashboard</h3>
+    <div class="top-right">
+      <button id="modeToggleBtn">Switch Mode</button>
+      <div class="user-info">
+        <i class="fas fa-user-circle"></i>
+        <div>
+          <div>Officer</div>
+          <small style="color:#4caf50;">Extension</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Cards -->
+  <section class="dashboard-row">
+    <div class="card">
+      <div>Temperature</div>
+      <div class="metric-num" id="tempValue">-</div>
+      <div class="metric-trend" id="tempTrend">Normal trend</div>
+      <canvas id="tempGauge" width="120" height="60"></canvas>
+    </div>
+
+    <div class="card">
+      <div>Soil Moisture</div>
+      <div class="metric-num" id="moistureValue">-</div>
+      <div class="metric-trend" id="moistureTrend">Normal trend</div>
+      <canvas id="moistGauge" width="120" height="60"></canvas>
+    </div>
+
+    <div class="card">
+      <div>Humidity</div>
+      <div class="metric-num" id="humValue">-</div>
+      <div class="metric-trend" id="humTrend">Normal trend</div>
+      <canvas id="humGauge" width="120" height="60"></canvas>
+    </div>
+
+    <div class="card" style="flex:1.5;">
+      <div>Weather — Multi Cities <small style="float:right; font-weight: normal; font-size: 0.75rem; color: #888;">Updated</small></div>
+      <div id="weatherInfo" class="weather-conditions">
+        <i class="fas fa-cloud"></i> Loading...
+      </div>
+    </div>
+
+    <div class="card">
+      <div>Irrigation Control 
+        <span id="irrigationStatus" style="float:right; font-weight: 600; font-size: 0.9rem;">Idle</span>
+      </div>
+      <div class="irrigation-panel" style="margin-top: 1rem;">
+        <input type="number" id="irrigationDuration" min="1" max="30" value="5" /> <span>mins</span>
+        <button id="startIrrigationBtn">Start</button>
+        <button id="stopIrrigationBtn" disabled>Stop</button>
+      </div>
+      <div style="margin-top:0.5rem; font-size: 0.8rem; color: #666;">Last: <span id="lastIrrigation">Never</span></div>
+    </div>
+  </section>
+
+  <!-- Sensor Trends Graph -->
+  <section class="full-chart-card">
+    <div style="display:flex; justify-content: space-between; align-items:center;">
+      <div style="font-weight: 600; color:#2c7a7b;">Sensor Trends</div>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-color legend-temp"></div> Temperature (°C)</div>
+        <div class="legend-item"><div class="legend-color legend-hum"></div> Humidity (%)</div>
+        <div class="legend-item"><div class="legend-color legend-moisture"></div> Moisture (%)</div>
+      </div>
+    </div>
+    <canvas id="sensorChart" style="max-height: 260px;"></canvas>
+  </section>
+
+  <!-- Notification Panel -->
+  <div id="notificationPanel" class="notification-panel hidden">
+    <div class="notification-header">
+      Alerts
+      <span id="closeNotification" style="cursor:pointer;">✖</span>
+    </div>
+    <ul id="notificationList"></ul>
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
